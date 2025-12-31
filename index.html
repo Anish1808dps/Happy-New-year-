@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💜 — Remastered</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated background canvas -->
+<canvas id="bgCanvas" class="bg"></canvas>
+<canvas id="confettiCanvas" class="confetti"></canvas>
+
+<audio id="tapSound" src="tap.mp3" preload="auto"></audio>
+<audio id="ambientSound" src="ambient.mp3" loop preload="auto"></audio>
+
+<!-- INTRO -->
+<section class="screen active" id="intro" tabindex="0">
+  <div class="card">
+    <h2>Hey 👋</h2>
+    <p data-type>
+      I made something just for you.
+    </p>
+    <div class="controls">
+      <button class="btn" data-next="wish">Continue</button>
+      <button id="ambientToggle" class="btn alt" aria-pressed="false">Play Ambience</button>
+    </div>
+  </div>
+</section>
+
+<!-- WISH -->
+<section class="screen" id="wish" data-swipe-next="memories" tabindex="0">
+  <div class="card tappable" data-next="memories" role="button" tabindex="0">
+    <p data-type>
+      I hope this year gives you calm mornings, peaceful nights,
+      and little moments that make you smile 💜
+    </p>
+    <span class="swipe-hint">Swipe up or tap 💫</span>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="screen" id="memories" tabindex="0">
+  <h3>Little memories ✨</h3>
+  <p class="hint">Drag them like polaroids — toss to scatter</p>
+
+  <div class="polaroids" aria-live="polite">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCaboL9BrYF849pR8_OKjVAsrQAr9oICIz0STbXlI2Zw&s=10" class="polaroid" alt="Memory 1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9IpFT7cVNuRb9MioHa8BTx6M6vL4KrKtjM5aoFNd0Wg&s=10" class="polaroid" alt="Memory 2">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRhksC9Le-V0pFAZGEwyUkli1V4yszIG7q4kjxOdee6A&s=10" class="polaroid" alt="Memory 3">
+  </div>
+
+  <div class="controls">
+    <button class="btn" data-next="ticket">Continue</button>
+    <button id="shuffleBtn" class="btn alt">Shuffle</button>
+  </div>
+</section>
+
+<!-- GOLDEN TICKET -->
+<section class="screen" id="ticket" tabindex="0">
+  <div class="ticket tappable" id="ticketCard" aria-label="Golden ticket — scratch to reveal">
+    <span class="ticket-emoji">🎟️</span>
+    <span class="ticket-text">Tap or scratch to reveal</span>
+    <!-- scratch canvas overlays this element -->
+    <canvas id="scratchCanvas" class="scratch"></canvas>
+  </div>
+</section>
+
+<!-- HOLD -->
+<section class="screen" id="hold" tabindex="0">
+  <h1 class="title">
+    One last thing
+    <span class="hint">Hold the heart ❤️</span>
+  </h1>
+
+  <div class="hold-wrap">
+    <svg class="progress-ring" width="140" height="140" aria-hidden="true">
+      <circle cx="70" cy="70" r="62"></circle>
+    </svg>
+    <div class="hold-btn" id="holdBtn" role="button" tabindex="0" aria-label="Hold to reveal final">❤️</div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final" tabindex="0">
+  <div class="card final">
+    <p data-type>
+      No matter what happens,
+      you are deeply loved 💜 
+      And Wishing You Happiest New Years I hope This Years Brings You Prosperity, Blesses you with Good Health and Wealth 💗👐😄
+    </p>
+    <div class="controls">
+      <button class="btn alt" id="restartBtn">Again</button>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
